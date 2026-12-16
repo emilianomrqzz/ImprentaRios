@@ -1,41 +1,45 @@
 # Imprenta Ríos
 
-Sistema web para administrar pedidos y apoyar la operación de una imprenta: clientes, diseños, calendario de producción, inventario, taller y mantenimiento.
+![Build: not configured](https://img.shields.io/badge/build-not%20configured-lightgrey) ![Java 21](https://img.shields.io/badge/Java-21-orange?logo=openjdk) ![License: not specified](https://img.shields.io/badge/license-not%20specified-lightgrey)
 
-## Tecnologías
+[English](README.md) | [Español](README.es.md)
 
-- **Frontend:** React, TypeScript, Vite y Axios.
-- **Backend:** Java 21, Spring Boot y Spring Security.
-- **Base de datos:** MongoDB.
-- **Autenticación:** JWT con permisos según el rol del empleado.
+A web application for managing print shop orders and supporting daily operations: customers, designs, production schedules, inventory, workshop, and maintenance.
 
-## Funcionalidades
+## Technologies
 
-- Gestión de pedidos y clientes, con seguimiento del estado de cada pedido.
-- Registro y consulta de diseños. **El archivo no se sube al servidor**: se guardan su nombre y sus datos técnicos.
-- Calendario de entregas y cronogramas de producción.
-- Consulta de asignaciones y reporte del avance de trabajos.
-- Control de insumos, materiales y movimientos de inventario.
-- Registro de maquinaria y mantenimiento.
-- Acceso diferenciado para Dueño, Secretaría, Diseño y Manufactura.
+- **Frontend:** React, TypeScript, Vite, and Axios.
+- **Backend:** Java 21, Spring Boot, and Spring Security.
+- **Database:** MongoDB.
+- **Authentication:** JWT with permissions based on employee roles.
 
-## Estructura del repositorio
+## Features
+
+- Manage orders and customers, and track each order's status.
+- Register and view designs. **Files are not uploaded to the server**; only their names and technical details are stored.
+- Manage delivery calendars and production schedules.
+- View assignments and report job progress.
+- Track supplies, materials, and inventory movements.
+- Register machinery and maintenance.
+- Role-based access for Owner, Secretary, Design, and Manufacturing.
+
+## Repository structure
 
 ```text
 .
 ├── imprenta-frontend/
 │   └── src/
-│       ├── components/   # Componentes reutilizables
-│       ├── context/      # Estado de sesión
-│       ├── hooks/        # Lógica reutilizable de las pantallas
-│       ├── pages/        # Pantallas
-│       ├── routes/       # Rutas de la aplicación
-│       ├── services/     # Comunicación HTTP con el backend
-│       ├── types/        # Tipos de datos de TypeScript
-│       └── utils/        # Funciones auxiliares
+│       ├── components/   # Reusable components
+│       ├── context/      # Session state
+│       ├── hooks/        # Reusable screen logic
+│       ├── pages/        # Screens
+│       ├── routes/       # Application routes
+│       ├── services/     # HTTP communication with the backend
+│       ├── types/        # TypeScript data types
+│       └── utils/        # Helper functions
 └── imprenta-backend/
     └── src/main/java/.../
-        ├── auth/         # JWT y seguridad
+        ├── auth/         # JWT and security
         ├── calendarizacion/
         ├── inventario/
         ├── mantenimiento/
@@ -45,41 +49,69 @@ Sistema web para administrar pedidos y apoyar la operación de una imprenta: cli
         └── exceptions/
 ```
 
-En el backend, los **controladores** reciben solicitudes HTTP, los **servicios** aplican las reglas del negocio y los **repositorios** acceden a MongoDB. Los DTOs representan los datos que entran y salen de la API.
+In the backend, **controllers** receive HTTP requests, **services** apply business rules, and **repositories** access MongoDB. DTOs represent data coming into and going out of the API.
 
-## Requisitos para desarrollo
+## Development requirements
 
 - Java 21.
-- Node.js y npm, compatibles con la versión de Vite del proyecto.
-- MongoDB local o una instancia accesible mediante una URI.
+- Node.js and npm, compatible with the project's Vite version.
+- A local MongoDB instance or an instance reachable through a URI.
 
-## Configuración
+## Configuration
 
-Desde la raíz, crea el archivo de entorno del backend a partir del ejemplo:
+The backend environment template is located at `imprenta-backend/.env.example`. From the repository root, create the backend environment file:
+
+**Windows PowerShell**
 
 ```powershell
-Copy-Item .env.example .env
+Copy-Item .\imprenta-backend\.env.example .\imprenta-backend\.env
 ```
 
-Edita `.env` y configura, como mínimo, `APP_JWT_SECRET` con una clave aleatoria de al menos 32 caracteres. Para crear las cuentas iniciales, asigna contraseñas a `APP_ADMIN_PASSWORD` y, si se necesita, `APP_SECRETARIA_PASSWORD`. El backend no crea esas cuentas si las contraseñas están vacías.
+**macOS or Linux**
 
-Para el frontend, crea su archivo de entorno:
+```sh
+cp imprenta-backend/.env.example imprenta-backend/.env
+```
+
+Edit `imprenta-backend/.env` and set `APP_JWT_SECRET` to a random key of at least 32 characters. To create the initial accounts, set passwords for `APP_ADMIN_PASSWORD` and, if needed, `APP_SECRETARIA_PASSWORD`. The backend does not create those accounts when their passwords are empty.
+
+Create the frontend environment file as well:
+
+**Windows PowerShell**
 
 ```powershell
 Copy-Item .\imprenta-frontend\.env.example .\imprenta-frontend\.env.local
 ```
 
-Los archivos `.env` contienen configuración local y no deben subirse al repositorio. Los archivos `.env.example` sirven como plantilla.
+**macOS or Linux**
 
-## Ejecutar en local
-
-Inicia MongoDB primero. En una terminal, desde la raíz del repositorio, arranca el backend:
-
-```powershell
-.\imprenta-backend\mvnw.cmd -f .\imprenta-backend\pom.xml spring-boot:run
+```sh
+cp imprenta-frontend/.env.example imprenta-frontend/.env.local
 ```
 
-En otra terminal, instala dependencias y levanta el frontend:
+Environment files contain local configuration and must not be committed. The `.env.example` files are templates.
+
+## Run locally
+
+Start MongoDB first. In a terminal, start the backend from its directory:
+
+**Windows PowerShell**
+
+```powershell
+Set-Location .\imprenta-backend
+.\mvnw.cmd spring-boot:run
+```
+
+**macOS or Linux**
+
+```sh
+cd imprenta-backend
+./mvnw spring-boot:run
+```
+
+In another terminal, install dependencies and start the frontend:
+
+**Windows PowerShell**
 
 ```powershell
 Set-Location .\imprenta-frontend
@@ -87,35 +119,59 @@ npm ci
 npm run dev
 ```
 
-Vite sirve el frontend y reenvía las solicitudes que empiezan por `/api` al backend en `http://localhost:8080`. La aplicación web queda disponible en la dirección local que indique Vite, normalmente `http://localhost:5173`.
+**macOS or Linux**
 
-## Comunicación entre frontend y backend
+```sh
+cd imprenta-frontend
+npm ci
+npm run dev
+```
 
-Las pantallas usan los servicios de `imprenta-frontend/src/services/` para llamar a la API REST. Axios, centralizado en `services/api.ts`, establece la URL base, adjunta el token JWT y maneja sesiones expiradas.
+Vite serves the frontend and forwards requests beginning with `/api` to the backend at `http://localhost:8080`. The web application is available at the local address reported by Vite, usually `http://localhost:5173`.
 
-Por ejemplo, `GET /api/pedidos` consulta pedidos y `PATCH /api/pedidos/{id}/estado` cambia el estado de uno. El backend valida la solicitud, ejecuta la lógica de negocio, consulta o modifica MongoDB y devuelve una respuesta JSON.
+## Frontend and backend communication
 
-El inicio de sesión usa `POST /api/empleados/login`. El frontend guarda el token recibido y lo envía en solicitudes posteriores como `Authorization: Bearer ...`.
+Screens use the services in `imprenta-frontend/src/services/` to call the REST API. Axios, centralized in `services/api.ts`, sets the base URL, attaches the JWT, and handles expired sessions.
 
-Las rutas del frontend restringen las pantallas por rol para guiar la navegación. **La autorización de los datos también se valida en el backend** con Spring Security; ocultar o restringir una pantalla en el navegador no sustituye esa protección.
+For example, `GET /api/pedidos` retrieves orders, and `PATCH /api/pedidos/{id}/estado` changes an order's status. The backend validates the request, runs the business logic, reads or updates MongoDB, and returns a JSON response.
 
-## Validaciones
+Login uses `POST /api/empleados/login`. The frontend stores the returned token and sends it in subsequent requests as `Authorization: Bearer ...`.
 
-Desde `imprenta-frontend/`:
+Frontend routes restrict screens by role to guide navigation. **The backend also enforces data authorization** with Spring Security; hiding or restricting a screen in the browser does not replace that protection.
+
+## Validation
+
+Run the frontend checks from `imprenta-frontend/`:
+
+**Windows PowerShell**
 
 ```powershell
 npm run build
 npm run lint
 ```
 
-Desde la raíz del repositorio:
+**macOS or Linux**
 
-```powershell
-.\imprenta-backend\mvnw.cmd -f .\imprenta-backend\pom.xml test
+```sh
+npm run build
+npm run lint
 ```
 
+Run the backend tests from `imprenta-backend/`:
 
-## Equipo
+**Windows PowerShell**
+
+```powershell
+.\mvnw.cmd test
+```
+
+**macOS or Linux**
+
+```sh
+./mvnw test
+```
+
+## Team
 
 Emiliano Márquez Esquer
 
@@ -125,9 +181,8 @@ María José Enriquez Lara
 
 Chris Fitch Lopez
 
-Dana Lucía Ríos Rendón 
+Dana Lucía Ríos Rendón
 
+## Course
 
-## Materia
-
-Proyecto Integrador
+Capstone Project
