@@ -1,6 +1,6 @@
 # Imprenta Ríos
 
-![Build: not configured](https://img.shields.io/badge/build-not%20configured-lightgrey) ![Java 21](https://img.shields.io/badge/Java-21-orange?logo=openjdk) ![License: not specified](https://img.shields.io/badge/license-not%20specified-lightgrey)
+![Java 21](https://img.shields.io/badge/Java-21-orange?logo=openjdk)
 
 [English](README.md) | [Español](README.es.md)
 
